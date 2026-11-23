@@ -59,4 +59,5 @@ TextSetting UninformativeRepoNameRegex = Detailed.UninformativeRepoNameRegex
 BooleanSetting UseBrowseForFileHistory = Detailed.UseBrowseForFileHistory
 BooleanSetting UseConsoleEmulatorForCommands = UseConsoleEmulatorForCommands
 BooleanSetting UseDiffViewerForBlame = Detailed.UseDiffViewerForBlame
+BooleanSetting UseDirectGitBinary = UseDirectGitBinary
 BooleanSetting UseGitColoring = Appearance.UseGitColoring
