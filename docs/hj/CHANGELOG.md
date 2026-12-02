@@ -7,6 +7,40 @@ git 프로세스 수는 예산 테스트(`FormBrowseGitProcessBudgetTests`)의 �
 
 ---
 
+## 7.3.0-hj-11 (2026-12-02)
+
+upstream 9개 커밋을 반영했다(`ae47bb2a6` 까지). 포크 쪽 기능 변경은 없다.
+
+### 반영한 upstream 커밋
+
+- `ce67fe93a` chore(AppSettings): separate categorized settings
+- `90c14ca0b` fix(difftastic): improve the side-by-side diff width guessing (#13479)
+- `5b3a45864` fix(gitlab): do not crash on missing or invalid InstanceUrl (#13497)
+- `2d895ad4e` fix(RevisionReader): skip additional gitlog record
+- `f8f9a97cf` feat(syntax highlighting): improve fsharp
+- `dd8f1aee1` fix(RevisionGrid): let Esc reach the hotkeys if not consumed
+- `34a82562b` fix(submodules): do not crash if a .gitmodules entry lacks its path key
+- `849f6a45e` feat(rebase): default to autosquash for interactive
+- `ae47bb2a6` fix(BackgroundFetch): ignore PostSettings after Unregister
+
+### 충돌과 해결
+
+- `feature/ghostty-console` 리베이스가 `src/app/GitCommands/Settings/AppSettings.cs` 에서 충돌했다.
+- 원인: upstream `ce67fe93a`(AppSettings 분리)가 콘솔 설정 묶음을 `AppSettings.2_Detailed.cs` 로 옮겼고, 포크 커밋은 그 묶음 안의 `ConsoleEmulatorName` 기본값을 `"ConEmu"` 에서 `"ghostty"` 로 바꿔 두었다.
+- 해결: `AppSettings.cs` 는 upstream 그대로 두고, 같은 한 줄 변경(기본값 `"ghostty"`)을 새 위치 `AppSettings.2_Detailed.cs` 에 적용했다. 제품 동작은 그대로다.
+- `feature/perf-repo-open` 은 자동으로 합쳐졌다(설정 키 고정 테스트 파일의 주변 줄만 달라짐). 나머지 토픽은 바뀐 것이 없다.
+
+### 자동 반영이 멈춰 있던 이유
+
+- 2026-11-24 무렵 포크 저장소의 GitHub Actions 가 꺼졌고(원인 미확인), 11-25 에 다시 켰지만 그 뒤로 **예약(schedule) 실행만** 하나도 일어나지 않았다. 포크 워크플로뿐 아니라 upstream 에서 온 예약 워크플로도 같았고, 태그·푸시·수동 실행은 정상이었다.
+- Actions 를 다시 켠 뒤 cron 이 다시 등록되지 않은 것으로 보고, 2026-12-02 에 예약 워크플로를 끄고 다시 켰다(`gh workflow disable/enable`). 다음 예약 실행으로 복구를 확인한다.
+
+### 포크 패치와 유사한 upstream 변경
+
+- 없음(커밋 제목·변경 경로를 대조 목록과 비교).
+
+---
+
 ## 7.3.0-hj-10 (2026-11-26)
 
 upstream 4개 커밋을 반영했다(`063b76ce3` 까지). 포크 쪽 기능 변경은 없다.
